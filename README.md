@@ -1,5 +1,8 @@
-# Curie-temperature target auditing
+# Material-state ambiguity and chemistry-regime limits of composition-only Curie-temperature prediction
 
+**December 2026 revision:** see [revision_2026/](revision_2026/) for the new connected-group analyses, family median benchmark, cross-component ranking, independent five-descriptor Ridge sensitivity and external local/frozen comparison. The original conservative and historical workflows below are preserved for provenance; the existing Zenodo v1.3.0 release is unchanged. The new folder contains code, declared descriptor constants and compact model summaries, not the third-party raw external database or private manuscript.
+
+## Original target-auditing workflow (archived provenance)
 Data and reproducible analysis code for **Target auditing exposes chemistry-regime dependence in Curie-temperature models for magnetocaloric high-entropy alloys**.
 
 This source repository contains data, source manifests, code, environment requirements and documentation. Model outputs, saved predictions, fitted models and rendered figures are not tracked. Generate them in a separate output directory; reference numerical outputs are publicly available in Supplementary_Data.zip at https://doi.org/10.5281/zenodo.23604881 and in the earlier Zenodo release where applicable.
