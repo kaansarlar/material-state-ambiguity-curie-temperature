@@ -1,0 +1,8 @@
+nominal_composition,as_rolled_Tc_K,annealed_Tc_K,source_table,source_DOI,delta_annealed_minus_rolled_K,abs_delta_K,min_pair_MAE_K,window_250_350_discordant,window_280_320_discordant,window_300_400_discordant
+CoCr0.75FeNiPd0.20,347,329,1,10.1016/j.intermet.2022.107581,-18,18,9.0,False,False,False
+CoCr0.90FeNiPd0.40,310,273,1,10.1016/j.intermet.2022.107581,-37,37,18.5,False,True,True
+CoCr1.05FeNiPd0.60,284,261,1,10.1016/j.intermet.2022.107581,-23,23,11.5,False,True,False
+CoCr0.75FeNiCu0.30,310,286,2,10.1016/j.intermet.2022.107581,-24,24,12.0,False,False,True
+CoCr0.75FeNiCu0.70,367,378,2,10.1016/j.intermet.2022.107581,11,11,5.5,False,False,False
+CoCr0.9FeNiAu0.3,341,330,3,10.1016/j.intermet.2022.107581,-11,11,5.5,False,False,False
+CoCr0.9FeNiAg0.2,209,295,3,10.1016/j.intermet.2022.107581,86,86,43.0,True,True,False
