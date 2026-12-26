@@ -1,16 +1,22 @@
 cff-version: 1.2.0
-message: "Please cite the associated manuscript and the archived version actually used."
-title: "Target auditing exposes chemistry-regime dependence in Curie-temperature models for magnetocaloric high-entropy alloys"
+message: "Please cite the associated manuscript and the exact analysis checkpoint used. The earlier Zenodo releases are listed separately for provenance."
+title: "Predicting Curie temperature from composition alone in magnetocaloric alloys: Material-state ambiguity and limits of within-family ranking"
 type: software
-version: "1.3.0"
-date-released: "2026-10-24"
-doi: "10.5281/zenodo.23604881"
-repository-code: "https://github.com/kaansarlar/Target-auditing-exposes-chemistry-regime-dependence-in-Curie-temperature-models-for-magnetocaloric-h"
+commit: "25b63ae8ba761e6fdfc2f7e213f3a8a51e1cb01b"
+repository-code: "https://github.com/kaansarlar/material-state-ambiguity-curie-temperature"
 authors:
   - family-names: "Şarlar"
     given-names: "Kağan"
     email: "kagansarlar@kmu.edu.tr"
 references:
+  - type: software
+    title: "Target auditing exposes chemistry-regime dependence in Curie-temperature models for magnetocaloric high-entropy alloys"
+    authors:
+      - family-names: "Şarlar"
+        given-names: "Kağan"
+    year: 2026
+    version: "1.3.0"
+    doi: "10.5281/zenodo.23604881"
   - type: software
     title: "Full-text target auditing reveals chemistry-regime confounding in composition-only Curie-temperature screening"
     authors:
@@ -21,7 +27,9 @@ references:
     doi: "10.5281/zenodo.23102726"
 keywords:
   - Curie temperature
-  - high-entropy alloys
-  - target auditing
+  - magnetocaloric alloys
+  - nominal composition
+  - material-state ambiguity
+  - within-family ranking
   - grouped validation
   - materials informatics
