@@ -1,0 +1,24 @@
+{
+  "reference_values_compared": 112,
+  "reference_values_match": 112,
+  "reference_values_differ": 0,
+  "reference_comparison": "reported rounding, not historical OOF file equality",
+  "previous_checkpoint_files_compared": 13,
+  "previous_checkpoint_byte_identical": 13,
+  "original_nominal_composition_cross_pub_overlap_rows": 2,
+  "original_overlap_folds": 2,
+  "inner_and_outer_publication_disjoint": true,
+  "classification_fold_counts_verified": true,
+  "process_fold_assignments_matched": true,
+  "environment": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.0.5",
+    "matplotlib": "3.10.8",
+    "lxml": "6.1.1",
+    "python": "3.12.16"
+  }
+}
