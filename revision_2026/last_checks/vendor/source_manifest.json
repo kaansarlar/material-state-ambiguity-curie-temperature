@@ -1,0 +1,22 @@
+[
+  {
+    "name": "MiedemaLiquidDeltaHf.tsv",
+    "sha": "a382c93c7b797a35797d001d83dcb38ea2b3a036",
+    "display_url": "https://github.com/hackingmaterials/matminer/blob/main/src/matminer/utils/data_files/MiedemaLiquidDeltaHf.tsv"
+  },
+  {
+    "name": "CovalentRadius.table",
+    "sha": "b67e57180972f6f55d169fb497d91b76b035573a",
+    "display_url": "https://github.com/hackingmaterials/matminer/blob/main/src/matminer/utils/data_files/magpie_elementdata/CovalentRadius.table"
+  },
+  {
+    "name": "Electronegativity.table",
+    "sha": "a689c21dd4302c0558f6bd31f2c6deabf779b479",
+    "display_url": "https://github.com/hackingmaterials/matminer/blob/main/src/matminer/utils/data_files/magpie_elementdata/Electronegativity.table"
+  },
+  {
+    "name": "Column.table",
+    "sha": "b70f4787a79bc2e268777adf8b9cb6c2db968202",
+    "display_url": "https://github.com/hackingmaterials/matminer/blob/main/src/matminer/utils/data_files/magpie_elementdata/Column.table"
+  }
+]
