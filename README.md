@@ -1,6 +1,21 @@
-# Material-state ambiguity and chemistry-regime limits of composition-only Curie-temperature prediction
+# Predicting Curie temperature from composition alone in magnetocaloric alloys: Material-state ambiguity and limits of within-family ranking
 
-**December 2026 revision:** see [revision_2026/](revision_2026/) for the new connected-group analyses, family median benchmark, cross-component ranking, independent five-descriptor Ridge sensitivity and external local/frozen comparison. The original conservative and historical workflows below are preserved for provenance; the existing Zenodo v1.3.0 release is unchanged. The new folder contains code, declared descriptor constants and compact model summaries, not the third-party raw external database or private manuscript.
+Reproducibility repository for the current manuscript by Kağan Şarlar.
+
+## Current manuscript (27 December 2026)
+
+The study examines what nominal composition can support for Curie-temperature prediction, operating-window screening, within-family ranking and cross-dataset transfer in magnetocaloric alloys. It distinguishes material-state ambiguity from the effects of chemistry family and evaluation design.
+
+- The author checked all 141 literature-derived ledger records against the source full texts; no target temperature, composition or inclusion decision changed in the final review. No independent human second-reader adjudication was performed.
+- The primary cohort contains 72 records; the related 79-record cohort is used for sensitivity analysis. A seven-composition state-pair series and a 405-record external ferromagnetic cohort provide separate evaluations.
+- Validation keeps records connected by publication or exact nominal composition in the same group and compares models against training-only family and nearest-neighbor benchmarks.
+- The final analyses distinguish locally fitted models from frozen transfer and report uncertainty in screening and ranking. Conclusions are exploratory and specific to the datasets examined.
+
+Start with [revision_2026/](revision_2026/README.md) for the current analysis workflow, [reviewer_extension/](revision_2026/reviewer_extension/) for targeted comparisons, and [last_checks/](revision_2026/last_checks/) for matched external representations, composition-distance ranking and equal-component weighting.
+
+**Reproducibility checkpoint:** [`25b63ae8ba761e6fdfc2f7e213f3a8a51e1cb01b`](https://github.com/kaansarlar/material-state-ambiguity-curie-temperature/commit/25b63ae8ba761e6fdfc2f7e213f3a8a51e1cb01b) is the final analysis code checkpoint cited in the manuscript. Later documentation-only edits do not alter its code or data.
+
+The original conservative and historical workflows below are retained for provenance. The existing Zenodo v1.3.0 release is unchanged. The revision folder contains code, descriptor constants and compact aggregate tables; it does not redistribute the third-party external dataset or private manuscript.
 
 ## Original target-auditing workflow (archived provenance)
 Data and reproducible analysis code for **Target auditing exposes chemistry-regime dependence in Curie-temperature models for magnetocaloric high-entropy alloys**.
