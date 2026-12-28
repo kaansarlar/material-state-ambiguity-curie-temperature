@@ -132,7 +132,19 @@ def sensitivity():
         b = p[p.model == 'family_mean']; med = []
         for (s, f), z in b.groupby(['seed', 'fold']):
             t = b[(b.seed == s) & (b.fold != f)]; med.append(z.assign(model='family_median', prediction=z.family.map(t.groupby('family').TC.median()).fillna(t.TC.median())))
-        p = pd.concat([p, *med], ignore_index=True)
+        trees = []
+        if lab != 'all_72':  # the full cohort is covered by main()
+            fr = [LC['fractions'](k) for k in d.key]; els = sorted({e for f in fr for e in f})
+            reps = {'magnetic': d[PHYS].to_numpy(), 'classical': d[CLASSIC].to_numpy(), 'fractions': np.array([[f.get(e, 0) for e in els] for f in fr])}
+            for (s, f), z in b.groupby(['seed', 'fold']):
+                te = d.source_row.isin(z.source_row).to_numpy(); g = z.set_index('source_row').group
+                for rep, X in reps.items():
+                    use = X[~te].any(0)
+                    for kind in KINDS:
+                        q = ensemble(kind, X[~te][:, use], d.TC.to_numpy()[~te], X[te][:, use])
+                        trees.append(pd.DataFrame(dict(seed=s, fold=f, model=f'{kind}_{rep}', source_row=d.source_row[te], family=d.chemistry_family[te],
+                                                       group=d.source_row[te].map(g), TC=d.TC[te], prediction=q)))
+        p = pd.concat([p, *med, *trees], ignore_index=True)
         c = {r['model']: r for r in contrast(p, 'family_median', lab)}
         for m, z in p.groupby('model'):
             v = z.groupby('seed').apply(lambda q: pd.Series(scores(q.TC, q.prediction)), include_groups=False)
@@ -144,6 +156,21 @@ def sensitivity():
     pd.DataFrame(rows).to_csv(OUT / 'cohort_sensitivity.csv', index=False)
 
 
+def largest_errors():
+    """Record-level errors in the 72-record cohort, averaged over the five partitions."""
+    a = pd.concat([pd.read_csv(ROOT / 'final_checks/primary_all_predictions.csv'), pd.read_csv(OUT / 'primary_tree_predictions.csv')])
+    keep = ['family_median', 'pooled_classic', 'pooled_physics', 'random_forest_magnetic', 'random_forest_fractions']
+    a = a[a.model.isin(keep)].assign(ae=lambda x: abs(x.TC - x.prediction))
+    pr = a.groupby(['source_row', 'model']).prediction.mean().unstack().add_prefix('prediction_'); ae = a.groupby(['source_row', 'model']).ae.mean().unstack()
+    d = pd.read_csv(ROOT.parent / 'conservative_reanalysis/data/strict_experimental_tc_72.csv').set_index('source_row')[['composition', 'reference_id', 'TC', 'chemistry_family']]
+    q = d.join(pr).join(ae.add_prefix('absolute_error_')); q['mean_absolute_error'] = ae.mean(axis=1)
+    q.sort_values('mean_absolute_error', ascending=False).to_csv(OUT / 'record_errors.csv')
+
+
 if __name__ == '__main__':
     import sys
-    sensitivity() if 'sensitivity' in sys.argv else main()
+    if 'sensitivity' in sys.argv:
+        sensitivity()
+    elif 'errors' not in sys.argv:
+        main()
+    largest_errors()
