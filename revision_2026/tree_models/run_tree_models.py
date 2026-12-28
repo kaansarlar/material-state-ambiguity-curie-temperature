@@ -116,13 +116,14 @@ def main():
 
 
 def sensitivity():
-    """Two cohort restrictions, each with regenerated connected partitions."""
+    """Three cohort restrictions, each with regenerated connected partitions."""
     ns = {'__file__': str(ROOT / 'analyze.py')}
     exec((ROOT / 'analyze.py').read_text().split('primary=add_features(PRIMARY)')[0], ns)
     ns['OUT'] = OUT; P = ns['add_features'](ns['PRIMARY'])
     sets = {'all_72': P,
             'one_record_per_sample': P.drop_duplicates(['key', 'reference_id', 'TC']),
-            'without_MnNiSi_FeCoGe_series': P[P.reference_id != '[13]']}
+            'without_MnNiSi_FeCoGe_series': P[P.reference_id != '[13]'],
+            'without_first_order_records': P[~P.reference_id.isin(['[13]', '[31]'])]}
     rows = []
     for lab, d in sets.items():
         d = d.reset_index(drop=True)
@@ -144,4 +145,5 @@ def sensitivity():
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    sensitivity() if 'sensitivity' in sys.argv else main()

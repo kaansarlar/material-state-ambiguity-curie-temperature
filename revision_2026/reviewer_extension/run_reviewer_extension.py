@@ -55,6 +55,26 @@ def classification():
         N=sums['n'].values;D=sums['d'].values;ix=np.random.default_rng(42).integers(0,len(N),(B,len(N)));n=N[ix].sum(1);d=D[ix].sum(1);ok=(n>0).all(axis=1)
         boot=(d[ok]/n[ok]).mean(axis=1);contrasts.append(dict(design=design,model=model,baseline=base,delta_BA=(D.sum(0)/N.sum(0)).mean(),lo=np.quantile(boot,.025),hi=np.quantile(boot,.975),valid_draws=ok.sum()))
     pd.DataFrame(contrasts).to_csv(OUT/'classification_paired_BA.csv',index=False)
+def class_without_re():
+    # Evaluation restricted to the two families that contain window-positive records; training sets are unchanged.
+    p=pd.read_csv(OUT/'classification_predictions.csv');p=p[p.family.ne('RE-rich')]
+    part=pd.DataFrame([dict(design=d,seed=s,model=m,**class_metrics(q)) for (d,s,m),q in p.groupby(['design','seed','model'])])
+    s=part.groupby(['design','model']).agg({x:['mean','std'] for x in ['BA','MCC','sensitivity','specificity']});s.columns=['_'.join(c) for c in s.columns];s.reset_index().to_csv(OUT/'classification_without_RE_summary.csv',index=False)
+    rows=[]
+    for design in ['connected','original_direct']:
+      q=p[p.design.eq(design)].copy();q['correct']=q.target==q.pred
+      bases=['family_mean_window','family_median_window','family_prevalence_0.5','family_prevalence_balanced']
+      for model in [m for m in q.model.unique() if m not in bases]:
+       for base in bases:
+        a=q[q.model.isin([base,model])].pivot(index=['source_row','seed','group','target'],columns='model',values='correct').reset_index();a['diff']=a[model].astype(float)-a[base].astype(float)
+        t=a.groupby(['group','target']).agg(n=('diff','size'),d=('diff','sum')).unstack(fill_value=0);N=t['n'].values;D=t['d'].values
+        ix=np.random.default_rng(42).integers(0,len(N),(B,len(N)));n=N[ix].sum(1);d=D[ix].sum(1);ok=(n>0).all(axis=1);boot=(d[ok]/n[ok]).mean(axis=1)
+        rows.append(dict(design=design,model=model,baseline=base,delta_BA=(D.sum(0)/N.sum(0)).mean(),lo=np.quantile(boot,.025),hi=np.quantile(boot,.975),groups=len(N),valid_draws=ok.sum()))
+       if base==bases[-1]: # difference from an uninformative classifier with balanced accuracy 0.5
+        z=q[q.model.eq(model)].assign(diff=lambda v:v.correct.astype(float));t=z.groupby(['group','target']).agg(n=('diff','size'),d=('diff','sum')).unstack(fill_value=0);N=t['n'].values;D=t['d'].values
+        ix=np.random.default_rng(42).integers(0,len(N),(B,len(N)));n=N[ix].sum(1);d=D[ix].sum(1);ok=(n>0).all(axis=1);boot=(d[ok]/n[ok]).mean(axis=1)-.5
+        rows.append(dict(design=design,model=model,baseline='chance_0.5',delta_BA=(D.sum(0)/N.sum(0)).mean()-.5,lo=np.quantile(boot,.025),hi=np.quantile(boot,.975),groups=len(N),valid_draws=ok.sum()))
+    pd.DataFrame(rows).to_csv(OUT/'classification_without_RE_paired_BA.csv',index=False)
 def frozen():
     p=pd.concat([pd.read_csv(ROOT/'results/external_frozen_transfer_predictions.csv'),pd.read_csv(ROOT/'final_checks/external_frozen_median_predictions.csv')],ignore_index=True)
     g=pd.read_csv(ROOT/'results/external_predictions.csv').drop_duplicates('source_row').set_index('source_row').group
@@ -106,7 +126,7 @@ def audit():
     dsum=dict(records=len(z),source_units=z.reference_id.nunique(),strict=int(z.strict_include.sum()),broader=int(z.broader_include.sum()),membership_mismatches=int((~z.strict_membership_matches|~z.broader_membership_matches).sum()),changed_temperatures=int(z.temperature_changed_from_original.sum()),doi_present=int(z.source_doi_present.sum()),archived_evidence_present=int(z.has_archived_evidence.sum()),human_review_completed=0,author_full_text_review_completed_count=141,author_reported_changes=0,independent_second_reader_completed_count=0)
     (OUT/'ledger_consistency.json').write_text(json.dumps(dsum,indent=2));print(dsum)
 if __name__=='__main__':
-    classification();fp=frozen()
+    classification();class_without_re();fp=frozen()
     args=[('primary',pd.read_csv(ROOT/'results/primary_predictions.csv'),['pooled_classic','residual_classic','pooled_physics','residual_physics','residual_combined']),('broader',pd.read_csv(ROOT/'results/broader_predictions.csv'),['pooled_classic','residual_classic','pooled_physics','residual_physics','residual_combined']),('external_local',pd.read_csv(ROOT/'results/external_predictions.csv'),['pooled_physics','residual_physics']),('external_frozen',fp,['pooled_physics','residual_physics'])]
     rows=[];parts=[]
     for c,p,m in args:

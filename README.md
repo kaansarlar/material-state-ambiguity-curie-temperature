@@ -1,4 +1,4 @@
-# Predicting Curie temperature from composition alone in magnetocaloric alloys: Material-state ambiguity and limits of within-family ranking
+# Predicting Curie temperature from composition alone in magnetocaloric alloys: Material-state ambiguity and comparison with chemistry-family baselines
 
 Reproducibility repository for the current manuscript by Kağan Şarlar.
 
