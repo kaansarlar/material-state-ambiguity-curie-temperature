@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the associated manuscript and the exact analysis checkpoint used. The earlier Zenodo releases are listed separately for provenance."
 title: "Predicting Curie temperature from composition alone in magnetocaloric alloys: Material-state ambiguity and comparison with chemistry-family baselines"
 type: software
-commit: "8abb9d34df58c290c2785b88a302b9f74b85156f"
+commit: "3a4bd2b5224f5b16c5ecf87b8bb22fe411343ec9"
 repository-code: "https://github.com/kaansarlar/material-state-ambiguity-curie-temperature"
 authors:
   - family-names: "Şarlar"
