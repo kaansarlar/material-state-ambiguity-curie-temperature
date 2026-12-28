@@ -1,4 +1,4 @@
-"""Post-rejection exploratory analysis; no external model or manuscript modification."""
+"""Connected-group, residual and external-transfer analyses of the Curie-temperature cohorts."""
 import re, json, itertools, hashlib, warnings
 from pathlib import Path
 from collections import defaultdict

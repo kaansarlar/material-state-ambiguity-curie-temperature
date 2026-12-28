@@ -47,7 +47,7 @@ def classification():
     part=pd.DataFrame([dict(design=d,seed=s,model=m,**class_metrics(q)) for (d,s,m),q in p.groupby(['design','seed','model'])]);part.to_csv(OUT/'classification_partitions.csv',index=False)
     summary=part.groupby(['design','model']).agg({x:['mean','std'] for x in ['BA','MCC','TP','TN','FP','FN','sensitivity','specificity']});summary.columns=['_'.join(c) for c in summary.columns];summary.reset_index().to_csv(OUT/'classification_summary.csv',index=False)
     contrasts=[]
-    for design,model in [('connected','pooled_classical_window'),('original_direct','SVC')]:
+    for design,model in [('connected','pooled_classical_window'),('original_direct','RandomForest')]:
       q=p[p.design.eq(design)].copy();q['correct']=q.target==q.pred
       for base in ['family_mean_window','family_median_window','family_prevalence_0.5','family_prevalence_balanced']:
         a=q[q.model.isin([base,model])].pivot(index=['source_row','seed','group','target'],columns='model',values='correct').reset_index();a['diff']=a[model].astype(float)-a[base].astype(float)
