@@ -13,7 +13,7 @@ The study examines what nominal composition can support for Curie-temperature pr
 
 Start with [revision_2026/](revision_2026/README.md) for the current analysis workflow, [reviewer_extension/](revision_2026/reviewer_extension/) for targeted comparisons, and [last_checks/](revision_2026/last_checks/) for matched external representations, composition-distance ranking and equal-component weighting.
 
-**Reproducibility checkpoint:** [`25b63ae8ba761e6fdfc2f7e213f3a8a51e1cb01b`](https://github.com/kaansarlar/material-state-ambiguity-curie-temperature/commit/25b63ae8ba761e6fdfc2f7e213f3a8a51e1cb01b) is the final analysis code checkpoint cited in the manuscript. Later documentation-only edits do not alter its code or data.
+**Reproducibility checkpoint:** [`8abb9d34df58c290c2785b88a302b9f74b85156f`](https://github.com/kaansarlar/material-state-ambiguity-curie-temperature/commit/8abb9d34df58c290c2785b88a302b9f74b85156f) is the final analysis code checkpoint cited in the manuscript. Later documentation-only edits do not alter its code or data.
 
 The original conservative and historical workflows below are retained for provenance. The existing Zenodo v1.3.0 release is unchanged. The revision folder contains code, descriptor constants and compact aggregate tables; it does not redistribute the third-party external dataset or private manuscript.
 
